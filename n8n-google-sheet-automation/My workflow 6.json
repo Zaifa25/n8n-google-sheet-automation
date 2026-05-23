@@ -1,0 +1,645 @@
+{
+  "name": "My workflow 6",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "const sheetId = $('Copy file1').item.json.id;\nconst data = $json;\n\nreturn [{\n  json: {\n    sheetId: sheetId,\n    url: `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/Sheet1!B1:B6`,\n    body: {\n      range: \"Sheet1!B1:B6\",\n      majorDimension: \"ROWS\",\n      values: [\n        [data.Name],\n        [data.Email],\n        [data.Phone],\n        [data.Street],\n        [data.City],\n        [data.Country]\n      ]\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        -752
+      ],
+      "id": "51cb2092-192d-4223-96c2-6dfd40b88de2",
+      "name": "Prepare Sheet Data"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "valueInputOption",
+              "value": "USER_ENTERED"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"range\": \"Sheet1!B1:B6\",\n  \"majorDimension\": \"ROWS\",\n  \"values\": [\n    [\"{{$('Edit Fields1').item.json.Name}}\"],\n    [\"{{$('Edit Fields1').item.json.Email}}\"],\n    [\"{{$('Edit Fields1').item.json.Phone}}\"],\n    [\"{{$('Edit Fields1').item.json.Street}}\"],\n    [\"{{$('Edit Fields1').item.json.City}}\"],\n    [\"{{$('Edit Fields1').item.json.Country}}\"]\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        912,
+        -400
+      ],
+      "id": "8d43f4cb-72c6-4ce9-bf8b-efc07e0856ac",
+      "name": "Write to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "oyOzo2Cb3DegpuMF",
+          "name": "Google Sheets OAuth2 API"
+        },
+        "oAuth2Api": {
+          "id": "g13fph85URxvLYsx",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "24e25b78-bcc5-4143-afe5-de31c909365d",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "27446a55-3242-4af7-9430-e64320e68258",
+              "name": "Email",
+              "value": "={{ $json['  Email  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "e4fbd478-1e59-4c4f-9e3d-e970e0b7296f",
+              "name": "Phone",
+              "value": "={{ $json['  Phone  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "efacbaf7-3f71-4799-a868-9712db82b62a",
+              "name": "Street",
+              "value": "={{ $json['  Street  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "85ab58fe-9da4-4464-a40b-6fc018ef10fe",
+              "name": "City",
+              "value": "={{ $json['  City  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "b1f73588-68ac-40f9-aecf-d5ad96d65b20",
+              "name": "Country",
+              "value": "={{ $json['  Country  '] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -864,
+        -928
+      ],
+      "id": "59ad3bd4-3f32-4560-805d-4541f67c43cf",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "=Test Automation - {{ $json.Name }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1InVIUhx2XVR1ArxnVmDDU6VfZX6VMLAb",
+          "mode": "list",
+          "cachedResultName": "Test Automation",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1InVIUhx2XVR1ArxnVmDDU6VfZX6VMLAb"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        368,
+        -928
+      ],
+      "id": "3770927b-43db-4e8c-91c4-a7676180e73f",
+      "name": "Create folder3",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iBwLnOicyn6QIjSc",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "13Rwxi3uCCj9uoO6XuYLrDPb9PvvrthFRfRkkxl7zCU4",
+          "mode": "id"
+        },
+        "name": "=Test Automation - {{ $json.name }}",
+        "sameFolder": false,
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        96,
+        -400
+      ],
+      "id": "3d3047e8-b138-4c6f-a268-abe474d29b80",
+      "name": "Copy file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iBwLnOicyn6QIjSc",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "newUpdatedFileName": "={{ $json.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        496,
+        -400
+      ],
+      "id": "5fa9925a-70eb-47cb-bbc7-13b45ba90447",
+      "name": "Update file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iBwLnOicyn6QIjSc",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1n-k4sjhwT4W1k9HrcqJhq30X9078V2FuBB9WvrC9Svo",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2010353883,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n-k4sjhwT4W1k9HrcqJhq30X9078V2FuBB9WvrC9Svo/edit#gid=2010353883"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1312,
+        -624
+      ],
+      "id": "61702a75-2618-41f1-a41c-15e7dca97d87",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "u6jfbEeXDlDbIzRx",
+          "name": "Google Sheets Trigger OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields1').item.json.Email }}",
+        "subject": "Test-Automation",
+        "message": "your data is added",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        -768
+      ],
+      "id": "c1e090e8-07b5-45df-9b84-0d37e77cbad5",
+      "name": "Send a message1",
+      "webhookId": "b4fd4edb-d493-43dd-a53c-82f0ffcd9486",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4zaJhcEOUxVs3UqN",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8c92ebc7-b82c-4bfd-87b4-873939d16458",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -448,
+        -704
+      ],
+      "id": "837b5f64-97ee-4104-9de5-40d13797fb31",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "=Test Automation - {{ $json.Name }}",
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -800,
+        -480
+      ],
+      "id": "806a8a67-7be0-4b9c-914f-35f199e11800",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iBwLnOicyn6QIjSc",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -48,
+        -960
+      ],
+      "id": "dafb8cfa-3702-4972-b108-564a18db8fc1",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "content": "STEP 1:\nThis workflow starts automatically whenever a new row is added in Google Sheets Form Responses.",
+        "height": 272,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1376,
+        -720
+      ],
+      "typeVersion": 1,
+      "id": "472819c6-2ceb-4ae9-9d81-bc4d521da5ab",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "STEP 2:\nClean and organize incoming form data.\nRename fields like Name, Email, Phone, Street, City, and Country.",
+        "height": 288,
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -944,
+        -1056
+      ],
+      "typeVersion": 1,
+      "id": "1faf87c3-e301-4b0b-8795-cceb3f4c4082",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "STEP 3:\nSearch Google Drive to check if a folder with the same client name already exists.",
+        "height": 272,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -880,
+        -576
+      ],
+      "typeVersion": 1,
+      "id": "7fe4fb8b-92d9-4ceb-9dd5-887a9b184a43",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "STEP 4:\nIf folder already exists:\n→ Stop workflow\n\nIf folder does NOT exist:\n→ Continue and create new folder",
+        "height": 272,
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -528,
+        -848
+      ],
+      "typeVersion": 1,
+      "id": "f4eabf2d-1964-410f-b51f-f3dc3c04aa21",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "STEP 5:\nMerge original form data with folder creation flow.",
+        "height": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        -1056
+      ],
+      "typeVersion": 1,
+      "id": "431f175e-50a4-48d5-b7e6-75dce7d48e32",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "STEP 6:\nCreate a new client folder inside Test Automation directory in Google Drive.",
+        "height": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -1056
+      ],
+      "typeVersion": 1,
+      "id": "e62758f3-4032-41fd-a9db-67fd2376f294",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "STEP 7:\nCopy the Google Sheets template into the newly created folder.",
+        "height": 224,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16,
+        -464
+      ],
+      "typeVersion": 1,
+      "id": "5e6154e8-3630-4ca9-8213-df285e8e7120",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "STEP 8:\nRename the copied template file according to the client name.",
+        "height": 240,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        -480
+      ],
+      "typeVersion": 1,
+      "id": "acf9a8e0-70d3-4815-a6ee-6c2c5d73d524",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "STEP 9:\nPrepare customer data in the correct format for Google Sheets API.",
+        "height": 240,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        688,
+        -848
+      ],
+      "typeVersion": 1,
+      "id": "1e33db02-8442-4eb2-8fc5-e8b2554c64c7",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "STEP 9:\nPrepare customer data in the correct format for Google Sheets API.",
+        "height": 256,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        832,
+        -480
+      ],
+      "typeVersion": 1,
+      "id": "e1b0b10a-6900-4331-b795-a0f472186b0d",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "STEP 11:\nSend confirmation email to the client after successful automation.",
+        "height": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1072,
+        -864
+      ],
+      "typeVersion": 1,
+      "id": "ac325d89-6d13-408d-baf4-4358a2c55917",
+      "name": "Sticky Note11"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Prepare Sheet Data": {
+      "main": [
+        [
+          {
+            "node": "Write to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder3": {
+      "main": [
+        [
+          {
+            "node": "Copy file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy file1": {
+      "main": [
+        [
+          {
+            "node": "Update file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update file1": {
+      "main": [
+        [
+          {
+            "node": "Prepare Sheet Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        []
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create folder3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "58bbd6a3-df5f-43d4-8058-7dfd6749d5f0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a45907f760d092fdf39297a7e53d345b2925f600c98ab6eec7ff9d4dacacd87d"
+  },
+  "id": "9e7YVJve4FTjbelV",
+  "tags": []
+}
